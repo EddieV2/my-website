@@ -79,6 +79,13 @@
   .s-duo .pill + .pill { margin: .5rem 0 0 .75rem; }
 }
 
+/* Keeps the name on one line in the top bar on phones. */
+@media (max-width: 420px) {
+  .nav-name { font-size: .9rem; white-space: nowrap; }
+  .nav-links { gap: .7rem; }
+  .nav-links a { font-size: .82rem; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .s-pills i { animation: pill-drop .9s cubic-bezier(.2,1.1,.35,1) backwards; animation-delay: var(--t); }
   @keyframes pill-drop { from { opacity: 0; transform: translateY(-14rem) rotate(calc(var(--r) - 70deg)) scale(var(--s)); } }
