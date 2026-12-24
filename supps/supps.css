@@ -60,9 +60,6 @@
 .s-levels tbody th { font-weight: 500; color: var(--text-hi); }
 .s-levels td { font-family: var(--font-display); font-size: clamp(1.3rem, 3vw, 1.9rem); font-weight: 600; color: var(--text-hi); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-.s-skip { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.5rem; }
-.s-skip h2 { margin: 0; }
-.s-skip p { margin: 0; font-size: var(--fs-lead); }
 .s-foot p { max-width: 70ch; margin: 0; }
 
 @media (max-width: 860px) {
