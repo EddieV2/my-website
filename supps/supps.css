@@ -51,7 +51,6 @@
 .s-row .pill { rotate: -14deg; margin: 1rem 0 0 .5rem; }
 .s-row h3 { font-size: 1.6rem; font-weight: 600; letter-spacing: -.015em; }
 .s-row p { margin: 0; max-width: 60ch; }
-.s-row .s-care { margin-top: .9rem; padding-left: 1rem; border-left: 2px solid var(--accent-2); font-size: var(--fs-small); color: var(--text-muted); }
 
 /* ---- Levels ---- */
 .s-levels { width: 100%; border-collapse: collapse; margin: 0 0 1rem; }
@@ -59,7 +58,6 @@
 .s-levels th, .s-levels td { text-align: left; padding: .9rem 1rem .9rem 0; border-top: 1px solid var(--border); vertical-align: baseline; }
 .s-levels thead th { border: 0; padding-block: .25rem; font-size: var(--fs-small); font-weight: 500; color: var(--text-muted); }
 .s-levels tbody th { font-weight: 500; color: var(--text-hi); }
-.s-levels tbody small { display: block; font-weight: 400; color: var(--text-muted); font-size: var(--fs-small); }
 .s-levels td { font-family: var(--font-display); font-size: clamp(1.3rem, 3vw, 1.9rem); font-weight: 600; color: var(--text-hi); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .s-skip { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.5rem; }
