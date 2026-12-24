@@ -48,8 +48,16 @@
 
 .s-row { display: grid; grid-template-columns: 11rem 1fr; gap: 1.5rem 2.5rem; padding-block: 2.75rem; border-top: 1px solid var(--border); }
 .s-row .pill { rotate: -14deg; margin: 1rem 0 0 .5rem; }
-.s-row h3 { font-size: 1.6rem; font-weight: 600; letter-spacing: -.015em; }
+.s-row h3 { font-size: 1.6rem; font-weight: 600; letter-spacing: -.015em; text-wrap: balance; }
 .s-row p { margin: 0; max-width: 60ch; }
+
+/* Heart, eyes and brain, side by side, with the study links lined up at the bottom. */
+.s-why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2rem; margin: 1.5rem 0 0; }
+.s-why div { display: flex; flex-direction: column; }
+.s-why dt { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; color: var(--text-hi); margin-bottom: .35rem; }
+.s-why dd { margin: 0; text-wrap: pretty; }
+.s-why dd + dd { margin-top: auto; }
+.s-why .s-links { flex-direction: column; }
 
 .s-duo { display: flex; flex-direction: column; }
 .s-duo .pill + .pill { margin: .5rem 0 0 2.25rem; }
@@ -75,6 +83,8 @@
   .s-top h3 { margin-top: 7.5rem; }
   .s-row { grid-template-columns: 1fr; gap: 1.5rem; padding-block: 2.25rem; }
   .s-row .pill { margin-top: .5rem; }
+  .s-why { grid-template-columns: 1fr; }
+  .s-why .s-links { flex-direction: row; }
   .s-duo { flex-direction: row; }
   .s-duo .pill + .pill { margin: .5rem 0 0 .75rem; }
 }

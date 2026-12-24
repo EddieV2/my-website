@@ -12,7 +12,7 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[2]
 PAGE = ROOT / "supps/index.html"
-HOSTS = {"evartanessian.dev", "www.amazon.com", "doi.org"}
+HOSTS = {"evartanessian.dev", "www.amazon.com", "doi.org", "eur-lex.europa.eu"}
 errors = []
 
 
