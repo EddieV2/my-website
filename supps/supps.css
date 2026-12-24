@@ -5,7 +5,7 @@
 .s-hero { position: relative; overflow: hidden; padding: 8.5rem 0 5rem; }
 .s-hero-in { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 2rem; }
 .s-title { font-size: var(--fs-display); font-weight: 700; letter-spacing: -.03em; line-height: 1.04; margin: 0 0 1.5rem; max-width: 11ch; text-wrap: balance; }
-.s-lead { font-size: var(--fs-lead); line-height: 1.6; max-width: 36ch; margin: 0 0 2rem; }
+.s-lead { font-size: var(--fs-lead); line-height: 1.6; max-width: 36ch; margin: 0 0 2rem; text-wrap: balance; }
 
 /* ---- Pills ---- */
 .pill {
