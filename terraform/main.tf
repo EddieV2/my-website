@@ -339,7 +339,7 @@ output "acm_validation_records" {
 }
 
 output "cloudfront_domain" {
-  description = "STEP 2 — point apex (ALIAS/flattened CNAME) and www (CNAME) here"
+  description = "STEP 2 — point apex (ALIAS/flattened CNAME), www and supps (CNAME) here"
   value       = aws_cloudfront_distribution.site.domain_name
 }
 

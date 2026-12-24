@@ -24,7 +24,7 @@ async function handler(event) {
   }
 
   var uri = request.uri;
-  if (host && host.startsWith('supps.') && uri === '/') {
+  if (host && host.startsWith('supps.') && (uri === '/' || uri === '/index.html')) {
     request.uri = '/supps/index.html';
   } else if (uri.endsWith('/')) {
     request.uri = uri + 'index.html';
