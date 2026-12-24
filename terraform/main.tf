@@ -8,7 +8,7 @@
 # DNS lives at the registrar (not Route 53). Two manual DNS moments:
 #   1. During first apply: create the ACM validation CNAMEs from the
 #      `acm_validation_records` output — apply waits for validation.
-#   2. After apply: point apex + www at `cloudfront_domain` (output).
+#   2. After apply: point apex + www + supps at `cloudfront_domain` (output).
 # ---------------------------------------------------------------------------
 
 terraform {
@@ -67,6 +67,7 @@ variable "create_oidc_provider" {
 
 locals {
   www_domain   = "www.${var.domain_name}"
+  supps_domain = "supps.${var.domain_name}"
   gh_owner     = split("/", var.github_repository)[0]
   gh_repo      = split("/", var.github_repository)[1]
   gh_repo_id   = var.github_repository_id != "" ? var.github_repository_id : "*"
@@ -109,11 +110,11 @@ resource "aws_s3_bucket_policy" "cloudfront_only" {
   })
 }
 
-# --- ACM: apex + www, DNS-validated at the external registrar ---------------
+# --- ACM: apex + www + supps, DNS-validated at the external registrar ---------------
 
 resource "aws_acm_certificate" "site" {
   domain_name               = var.domain_name
-  subject_alternative_names = [local.www_domain]
+  subject_alternative_names = [local.www_domain, local.supps_domain]
   validation_method         = "DNS"
 
   lifecycle {
@@ -188,7 +189,7 @@ resource "aws_cloudfront_distribution" "site" {
   http_version        = "http2and3"
   default_root_object = "index.html"
   price_class         = "PriceClass_100"
-  aliases             = [var.domain_name, local.www_domain]
+  aliases             = [var.domain_name, local.www_domain, local.supps_domain]
 
   origin {
     domain_name              = aws_s3_bucket.site.bucket_regional_domain_name
