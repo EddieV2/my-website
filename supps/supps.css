@@ -51,8 +51,12 @@
 .s-row h3 { font-size: 1.6rem; font-weight: 600; letter-spacing: -.015em; }
 .s-row p { margin: 0; max-width: 60ch; }
 
+.s-duo { display: flex; flex-direction: column; }
+.s-duo .pill + .pill { margin: .5rem 0 0 2.25rem; }
+
 /* ---- Levels ---- */
 .s-levels { width: 100%; border-collapse: collapse; margin: 0 0 1rem; }
+.s-row .s-levels { margin: 1.5rem 0 0; max-width: 38rem; }
 .s-levels caption { text-align: left; color: var(--text-hi); font-weight: 600; padding-bottom: .75rem; }
 .s-levels th, .s-levels td { text-align: left; padding: .9rem 1rem .9rem 0; border-top: 1px solid var(--border); vertical-align: baseline; }
 .s-levels thead th { border: 0; padding-block: .25rem; font-size: var(--fs-small); font-weight: 500; color: var(--text-muted); }
@@ -71,6 +75,8 @@
   .s-top h3 { margin-top: 7.5rem; }
   .s-row { grid-template-columns: 1fr; gap: 1.5rem; padding-block: 2.25rem; }
   .s-row .pill { margin-top: .5rem; }
+  .s-duo { flex-direction: row; }
+  .s-duo .pill + .pill { margin: .5rem 0 0 .75rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
