@@ -2,6 +2,7 @@
 // 1. 301 www.<domain> → apex, preserving path + query.
 // 2. Clean URLs against the private S3/OAC origin: "/" → "/index.html",
 //    extensionless paths → append ".html" (this site uses flat .html files).
+// 3. supps.<domain>/ → /supps/index.html; its assets use the shared paths.
 async function handler(event) {
   var request = event.request;
   var host = request.headers.host && request.headers.host.value;
@@ -23,7 +24,9 @@ async function handler(event) {
   }
 
   var uri = request.uri;
-  if (uri.endsWith('/')) {
+  if (host && host.startsWith('supps.') && (uri === '/' || uri === '/index.html')) {
+    request.uri = '/supps/index.html';
+  } else if (uri.endsWith('/')) {
     request.uri = uri + 'index.html';
   } else if (!uri.includes('.')) {
     request.uri = uri + '.html';
